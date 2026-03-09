@@ -13,9 +13,22 @@ namespace Problem
             report.AddEntry(new CourseReportEntry{ Name = "Patrones de diseño", Students= 1000, Rating = 5 });
             report.AddEntry(new CourseReportEntry { Name = "Flutter", Students = 1900, Rating = 4.5 });
 
-            Console.WriteLine(report.ToString());
+            var saver = new FileSaver();
+            saver.SaveToFile(@"Reports", "WorkReport.txt", report);
 
-            report.SaveToFile(@"Reports", "WorkReport.txt");
+            Console.WriteLine(report.ToString());
+        }
+    }
+
+    public class FileSaver {
+        public void SaveToFile(string directoryPath, string fileName, CourseReport report)
+        {
+            if (!Directory.Exists(directoryPath))
+            {
+                Directory.CreateDirectory(directoryPath);
+            }
+
+            File.WriteAllText(Path.Combine(directoryPath, fileName), report.ToString());
         }
     }
 
@@ -39,15 +52,6 @@ namespace Problem
 
         public void RemoveEntryAt(int index) => _entries.RemoveAt(index);
 
-        public void SaveToFile(string directoryPath, string fileName)
-        {
-            if (!Directory.Exists(directoryPath))
-            {
-                Directory.CreateDirectory(directoryPath);
-            }
-
-            File.WriteAllText(Path.Combine(directoryPath, fileName), ToString());
-        }
         public override string ToString() =>
             string.Join(Environment.NewLine, _entries.Select(x => $"Curso: {x.Name}, Estudiantes: {x.Students}, Valoración: {x.Rating}"));
     }
